@@ -34,7 +34,7 @@
     <link rel="preload" as="image" href="logo.webp" type="image/webp" />
 
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <link rel="canonical" href="https://mahmoudmsaad07-crypto.github.io/portfolio/" />
     <link rel="icon" href="logo_avatar.webp" />
     <script type="application/ld+json">
@@ -183,9 +183,7 @@
               commercial video.
             </p>
             <div class="hero-ctas">
-              <a href="#work" class="btn btn-primary" data-en="Explore concepts ↓" data-ar="شوف أفكار الحملات ↓"
-                >Explore concepts ↓</a
-              >
+              <a href="#work" class="btn btn-primary" data-en="View my work ↓" data-ar="شوف أعمالي ↓">View my work ↓</a>
               <a href="#contact" class="btn btn-secondary" data-en="Let's work together" data-ar="يلّا نشتغل سوا"
                 >Let's work together</a
               >
@@ -196,18 +194,20 @@
       <!-- Portfolio / Selected Work Section -->
       <section id="work" class="section work-section">
         <div class="container">
-          <span class="sec-kicker" data-en="Creative portfolio" data-ar="معرض الأعمال">Creative portfolio</span>
-          <h2 class="sec-title" data-en="Campaign concepts" data-ar="أفكار حملات">Campaign concepts</h2>
-          <p
-            class="sec-desc"
-            data-en="Explore the brief, creative direction and measurement plan for each concept. Images are visual references."
-            data-ar="شوف فكرة كل حملة، وطريقة تنفيذها وقياس نجاحها. الصور مراجع بصرية للتوضيح."
-          >
-            Explore the brief, creative direction and measurement plan for each concept. Images are visual references.
-          </p>
+          <div class="work-intro">
+            <h2 class="sec-title" data-en="Selected work" data-ar="معرض الأعمال">Selected work</h2>
+            <p
+              class="sec-desc"
+              data-en="Independent campaign concepts. Explore each ad, the idea behind it and how to measure its impact."
+              data-ar="نماذج حملات تجريبية. افتح أي مشروع وشوف الإعلان وفكرته وإزاي نقيس تأثيره."
+            >
+              Independent campaign concepts. Explore each ad, the idea behind it and how to measure its impact.
+            </p>
+          </div>
           <div id="showreel"></div>
           <div class="filters" id="filters"></div>
           <div id="gallery"></div>
+          <button id="more-work" aria-controls="gallery"></button>
         </div>
       </section>
       <section class="brands-section" id="clients" aria-label="Trusted Brands">
@@ -863,8 +863,8 @@
       <form method="dialog"><button autofocus id="dismiss">×</button></form>
       <div id="story"></div>
     </dialog>
-    <script src="portfolio.js?v=3"></script>
+    <script src="portfolio.js?v=5"></script>
     <!-- Scripts -->
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>

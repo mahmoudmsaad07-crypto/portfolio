@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const details = byId("details"),
     service = byId("form-service");
+  let showAll = false;
   let category = "all",
     sector = "all",
     expanded = false;
@@ -26,8 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeLink = document.querySelector(".nav-item.active");
     if (!activeLink) return;
 
-    const parentRect =
-      activeLink.parentElement.parentElement.getBoundingClientRect();
+    const parentRect = activeLink.parentElement.parentElement.getBoundingClientRect();
     const linkRect = activeLink.getBoundingClientRect();
 
     navIndicator.style.width = `${linkRect.width}px`;
@@ -58,9 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sections.forEach((sec) => sectionObserver.observe(sec));
   window.addEventListener("resize", updateNavIndicator);
   const langToggleBtn = document.getElementById("lang-toggle");
-  const langLabel = langToggleBtn
-    ? langToggleBtn.querySelector(".lang-label")
-    : null;
+  const langLabel = langToggleBtn ? langToggleBtn.querySelector(".lang-label") : null;
   let currentLang = localStorage.getItem("mahmoud_portfolio_lang") || "en";
   function applyLanguage(lang) {
     currentLang = lang;
@@ -74,12 +72,9 @@ document.addEventListener("DOMContentLoaded", () => {
       langLabel.textContent = isAr ? "English" : "عربي";
     }
 
-    const translatableElements =
-      document.querySelectorAll("[data-en][data-ar]");
+    const translatableElements = document.querySelectorAll("[data-en][data-ar]");
     translatableElements.forEach((el) => {
-      const text = isAr
-        ? el.getAttribute("data-ar")
-        : el.getAttribute("data-en");
+      const text = isAr ? el.getAttribute("data-ar") : el.getAttribute("data-en");
       if (text) {
         el.textContent = text;
       }
@@ -165,13 +160,10 @@ document.addEventListener("DOMContentLoaded", () => {
     v.addEventListener("play", () => track("video_start", src), { once: true });
     return v;
   }
-  if (portfolio.showreel)
-    byId("showreel").append(
-      video(portfolio.showreel.src, portfolio.showreel.poster),
-    );
+  if (portfolio.showreel) byId("showreel").append(video(portfolio.showreel.src, portfolio.showreel.poster));
   const groups = {
     all: ["All", "الكل"],
-    video: ["Reels", "ريلز"],
+    video: ["Reel ideas", "أفكار ريلز"],
     brand: ["Art direction", "توجيه فني"],
     ads: ["Paid ads", "إعلانات ممولة"],
   };
@@ -187,16 +179,30 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.dataset.group = key;
       btn.onclick = () => {
         category = key;
+        showAll = false;
         renderGallery();
-        filters
-          .querySelector("[aria-pressed=true]")
-          .focus({ preventScroll: true });
+        filters.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
       };
       filters.append(btn);
     }
-    for (const p of portfolio.projects.filter(
-      (p) => category === "all" || category === p.category,
-    )) {
+
+    const items = portfolio.projects.filter((p) => category === "all" || category === p.category);
+    const more = byId("more-work");
+    more.hidden = items.length <= 4;
+    more.setAttribute("aria-expanded", showAll);
+    more.textContent = showAll
+      ? t("Show fewer ↑", "عرض أقل ↑")
+      : t("View all projects", "عرض كل المشاريع") + " (" + items.length + ") ↓";
+    more.onclick = () => {
+      showAll = !showAll;
+      renderGallery();
+      if (showAll) gallery.children[4].focus();
+      else {
+        byId("work").scrollIntoView();
+        filters.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+      }
+    };
+    for (const p of showAll ? items : items.slice(0, 4)) {
       const link = element("a"),
         img = element("img");
       link.href = "#project-" + p.id;
@@ -205,11 +211,21 @@ document.addEventListener("DOMContentLoaded", () => {
       img.loading = "lazy";
       img.width = 600;
       img.height = 420;
-      link.append(
-        img,
-        element("small", t(...groups[p.category])),
-        element("strong", p[currentLang].title + " ↗"),
-      );
+
+      const frame = element("div"),
+        label = element("div"),
+        caption = element("div"),
+        arrow = element("span", t("↗", "↖"));
+      frame.className = "cover";
+      label.className = "project-label";
+      arrow.className = "project-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      frame.append(img);
+      const meta = element("small", (p.brand ? p.brand + "   /   " : "") + t(...groups[p.category]));
+      meta.dir = "auto";
+      caption.append(meta, element("strong", p[currentLang].title));
+      label.append(caption, arrow);
+      link.append(frame, label);
       link.onclick = (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -224,48 +240,72 @@ document.addEventListener("DOMContentLoaded", () => {
       story = byId("story"),
       title = element("h2", copy.title);
     title.id = "caseTitle";
-    story.replaceChildren(title);
+
+    const tag = element(
+      "small",
+      t("Campaign concept", "حملة تجريبية") + "  /  " + (p.brand || t(...groups[p.category])),
+    );
+    story.replaceChildren(tag, title);
     if (p.video) story.append(video(p.video, p.image));
     else {
       const img = element("img");
       img.src = p.image;
       img.alt = copy.title;
-      story.append(img);
+
+      if (copy.line) {
+        const poster = element("figure"),
+          strip = element("figcaption");
+        poster.style.backgroundColor = p.bg;
+        poster.style.color = p.ink;
+        strip.append(element("strong", copy.line), element("span", p.brand));
+        poster.append(img, strip);
+        story.append(
+          poster,
+          element(
+            "small",
+            t("AI-generated visual for a fictional brand", "صورة مولّدة بالذكاء الاصطناعي لعلامة افتراضية"),
+          ),
+        );
+      } else story.append(img);
     }
     for (const [key, en, ar] of [
       ["brief", "Brief", "الهدف"],
       ["approach", "Creative direction", "فكرة التنفيذ"],
+      ["deliverables", "Planned formats", "المحتوى المقترح"],
       ["measure", "What to measure", "هنقيس إيه؟"],
       ["result", "Results", "النتائج"],
     ]) {
-      if (copy[key])
-        story.append(element("h3", t(en, ar)), element("p", copy[key]));
+      if (copy[key]) story.append(element("h3", t(en, ar)), element("p", copy[key]));
     }
-    const cta = element(
-      "a",
-      t("Discuss a similar project", "نتكلم عن مشروع مشابه"),
-    );
+    const cta = element("a", t("Discuss a similar project", "نتكلم عن مشروع مشابه"));
     cta.href = "#inquiry";
     cta.className = "btn btn-primary";
     cta.onclick = () => {
       details.close();
       const notes = byId("form-notes");
-      if (!notes.value) notes.value = cta.textContent + " — " + copy.title;
+      if (!notes.value) notes.value = cta.textContent + " — " + (p.brand || copy.title);
     };
-    story.append(cta);
-    details.showModal();
+
+    const next = element("button", t("Next project →", "المشروع التالي ←"));
+    next.className = "next-case";
+    next.onclick = () => {
+      const items = portfolio.projects.filter((item) => category === "all" || item.category === category);
+      const target = items[(items.indexOf(p) + 1) % items.length];
+      history.replaceState(null, "", "#project-" + target.id);
+      openProject(target);
+    };
+    story.append(cta, next);
+    if (!details.open) details.showModal();
+    else byId("dismiss").focus();
     details.scrollTop = 0;
     track("project_view", p.id);
   }
   details.onclose = () => {
     byId("story").replaceChildren();
-    if (location.hash.startsWith("#project-"))
-      history.replaceState(null, "", "#work");
+    if (location.hash.startsWith("#project-")) history.replaceState(null, "", "#work");
   };
   function syncProject() {
-    const p = portfolio.projects.find(
-      (p) => location.hash === "#project-" + p.id,
-    );
+    const p = portfolio.projects.find((p) => location.hash === "#project-" + p.id);
     if (p && !details.open) {
       byId("work").scrollIntoView({ behavior: "instant" });
       openProject(p);
@@ -282,9 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const partners = byId("partners"),
       more = byId("expand");
-    const list = portfolio.clients.filter(
-      (c) => sector === "all" || sector === c.sector,
-    );
+    const list = portfolio.clients.filter((c) => sector === "all" || sector === c.sector);
     partners.replaceChildren();
     for (const c of expanded ? list : list.slice(0, 6)) {
       const pill = element("div"),
@@ -334,9 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 11. THEME TOGGLE (DARK / LIGHT MODE)
   // =========================================================================
   const themeToggleBtn = document.getElementById("theme-toggle");
-  const themeIcon = themeToggleBtn
-    ? themeToggleBtn.querySelector(".theme-icon")
-    : null;
+  const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector(".theme-icon") : null;
   let savedTheme = localStorage.getItem("mahmoud_portfolio_theme") || "light";
 
   function applyTheme(theme) {
@@ -371,25 +407,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = [
       t("Hi Mahmoud, I’m ", "أهلاً يا محمود، أنا ") + name,
       phone && t("Phone: ", "رقم التواصل: ") + phone,
-      t("Interested in: ", "مهتم بخدمة: ") +
-        service.selectedOptions[0].textContent,
+      t("Interested in: ", "مهتم بخدمة: ") + service.selectedOptions[0].textContent,
       notes,
     ]
       .filter(Boolean)
       .join("\n");
     track("whatsapp_intent", service.value);
-    window.open(
-      "https://wa.me/201095437810?text=" + encodeURIComponent(message),
-      "_blank",
-      "noopener",
-    );
+    window.open("https://wa.me/201095437810?text=" + encodeURIComponent(message), "_blank", "noopener");
   };
   document
     .querySelectorAll('a[href^="https://wa.me"],a[href^="tel:"]')
     .forEach((link) =>
-      link.addEventListener("click", () =>
-        track("contact_click", link.protocol === "tel:" ? "phone" : "whatsapp"),
-      ),
+      link.addEventListener("click", () => track("contact_click", link.protocol === "tel:" ? "phone" : "whatsapp")),
     );
   // 16. TOP SCROLL PROGRESS & BACK TO TOP BUTTON
   // =========================================================================
@@ -399,9 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener(
     "scroll",
     () => {
-      const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       if (docHeight > 0) {
         const scrollPct = (window.scrollY / docHeight) * 100;
         if (topScroll) topScroll.style.width = `${scrollPct}%`;
@@ -437,11 +464,7 @@ document.addEventListener("DOMContentLoaded", () => {
         navigator.clipboard
           .writeText(phone)
           .then(() => {
-            showToast(
-              currentLang === "ar"
-                ? "✓ تم نسخ رقم الواتساب والهاتف!"
-                : "✓ Phone number copied!",
-            );
+            showToast(currentLang === "ar" ? "✓ تم نسخ رقم الواتساب والهاتف!" : "✓ Phone number copied!");
           })
           .catch(() => showToast(phone));
       } else {

@@ -15,3 +15,5 @@ Static GitHub Pages site in English and Egyptian Arabic. Open index.html in a br
 Check both languages and themes at 320, 390, 860, 1024 and 1366 px. Test menu, filters, project deep links, Escape, keyboard navigation, accordions, and WhatsApp drafts with punctuation. Verify the Pages build after publishing main.
 
 The local dataLayer queue exposes project_view, video_start, media_kit_request, whatsapp_intent and contact_click. No analytics destination is installed. These events measure actions on this page and cannot confirm delivery or sales.
+
+The first four campaign concepts use AI-generated reference images for fictional brands. Each has a localized headline (line), proposed deliverables, brand, background (bg) and text color (ink). The gallery shows four items initially and keeps the remaining projects accessible via filters, expansion and direct links.

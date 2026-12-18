@@ -2,6 +2,110 @@ const portfolio = {
   showreel: null,
   projects: [
     {
+      id: "fetta",
+      category: "ads",
+      brand: "FETTA",
+      bg: "#ae2016",
+      ink: "#fff1d2",
+      image: "fetta.webp",
+      en: {
+        title: "The last slice",
+        line: "Who gets the last slice?",
+        brief: "Turn Thursday group chats into pizza orders for a local pizzeria in Maadi.",
+        approach:
+          "Start with three hands reaching for one slice. Pull back to reveal the second box. Run the cut before dinner within the delivery area, with a WhatsApp order link.",
+        deliverables: "A 12-second Reel, a square feed ad and two Story variations.",
+        measure: "Compare cost per confirmed order for the cheese pull and the second-box reveal.",
+      },
+      ar: {
+        title: "آخر حتة",
+        line: "مين له آخر حتة؟",
+        brief: "نحوّل حيرة شِلّة صحاب في المعادي ليلة الخميس لطلب بيتزا من الفرع القريب.",
+        approach:
+          "نفتح على ٣ إيدين رايحين على آخر حتة. الكاميرا تبعد ونكتشف إن فيه علبة تانية. الإعلان ينزل قبل العشا في نطاق التوصيل مع لينك طلب واتساب.",
+        deliverables: "ريل ١٢ ثانية، إعلان مربع للإنستجرام ونسختين للستوري.",
+        measure: "نقارن تكلفة الطلب المؤكد بين افتتاحية مطّة الجبنة وافتتاحية العلبة التانية.",
+      },
+    },
+    {
+      id: "sayl",
+      category: "brand",
+      brand: "SAYL",
+      bg: "#231812",
+      ink: "#f6d29b",
+      image: "sayl.webp",
+      en: {
+        title: "Amber at dusk",
+        line: "The scent of sundown",
+        brief: "Introduce an amber fragrance online to shoppers who cannot try it first.",
+        approach:
+          "Use one sliver of light to reveal the bottle against dark stone. Carry the amber glow from the launch image into a three-frame sequence of resin, wood and glass.",
+        deliverables: "A launch visual, three carousel slides and a storefront banner.",
+        measure: "Track sample requests from the carousel and the single product image separately.",
+      },
+      ar: {
+        title: "عنبر وقت الغروب",
+        line: "للغروب ريحة",
+        brief: "نقرّب إحساس عطر عنبري لحد بيشتري أونلاين من غير ما يجرّبه.",
+        approach:
+          "شعاع نور واحد يكشف الإزازة على حجر غامق. نكمّل بنفس اللون الدافي في ٣ لقطات للعنبر والخشب والزجاج، ونختم بدعوة لتجربة العيّنة.",
+        deliverables: "تصميم الإطلاق، ٣ صور كاروسيل وبانر للمتجر.",
+        measure: "نتابع طلبات العيّنات من الكاروسيل ونقارنها بطلبات صورة المنتج لوحدها.",
+      },
+    },
+    {
+      id: "marsa",
+      category: "video",
+      brand: "MARSA",
+      bg: "#153b98",
+      ink: "#f8f4e9",
+      image: "marsa.webp",
+      en: {
+        title: "The coast in linen",
+        line: "One shirt, all summer",
+        brief: "Show how one linen shirt can carry a weekend on the North Coast.",
+        approach:
+          "At breakfast, the shirt is buttoned. Cut on a movement of the sleeve to an open beach look. Match the same gesture at sunset with the sleeves rolled up.",
+        deliverables: "A 15-second vertical film storyboard, three styling stills and a size guide.",
+        measure: "Compare saves and size-guide visits for each look.",
+      },
+      ar: {
+        title: "كتّان على البحر",
+        line: "قميص واحد للصيف كله",
+        brief: "نوري إزاي قميص كتّان واحد يكفي ويك إند على الساحل.",
+        approach:
+          "على الفطار القميص مقفول. مع حركة الكُم ننقل للشاطئ والقميص مفتوح فوق تيشيرت. نكرر الحركة وقت الغروب والكُم متشمّر.",
+        deliverables: "سيناريو مصوّر لريل ١٥ ثانية، ٣ صور تنسيق ودليل مقاسات.",
+        measure: "نقارن مرات الحفظ وزيارات دليل المقاسات لكل لوك.",
+      },
+    },
+    {
+      id: "zesto",
+      category: "ads",
+      brand: "ZESTO",
+      bg: "#ffda54",
+      ink: "#003f41",
+      image: "zesto.webp",
+      en: {
+        title: "Pick a flavor",
+        line: "Lemon or grapefruit?",
+        brief: "Help a new sparkling drink find its first customers at summer tasting stands.",
+        approach:
+          "Give each flavor a color and a Story poll. Follow the vote with a map to the nearest stand and a different sampling code for each flavor.",
+        deliverables: "Two vertical ads, a Story poll and a counter display.",
+        measure: "Compare poll votes with samples collected using each code.",
+      },
+      ar: {
+        title: "اختار طعمك",
+        line: "ليمون ولا جريب فروت؟",
+        brief: "نشجّع الناس تجرّب مشروب غازي جديد في أكشاك التذوّق الصيفية.",
+        approach:
+          "لكل طعم لون في تصويت الستوري. بعدها ننزّل خريطة لأقرب كشك وكود مختلف لكل نكهة عشان الناس تجرّب اختيارها.",
+        deliverables: "إعلانين رأسيين، تصويت ستوري وتصميم لافتة للكشك.",
+        measure: "نقارن أصوات كل نكهة بعدد العيّنات اللي اتصرفت بالكود بتاعها.",
+      },
+    },
+    {
       id: "coffee",
       image: "project3.webp",
       category: "video",
@@ -15,8 +119,7 @@ const portfolio = {
       ar: {
         title: "من أول صبّة لحد الاستلام",
         brief: "نشجع الناس تعدّي على الكافيه في طريق الشغل.",
-        approach:
-          "نبدأ بصبّة الإسبريسو، ومع الإيقاع نقفل الكوباية ونختم بلقطة الاستلام وموقع الفرع.",
+        approach: "نبدأ بصبّة الإسبريسو، ومع الإيقاع نقفل الكوباية ونختم بلقطة الاستلام وموقع الفرع.",
         measure: "نقارن طلبات الاتجاهات للفرع بين نسختين ببدايتين مختلفتين.",
       },
     },
@@ -53,8 +156,7 @@ const portfolio = {
       ar: {
         title: "أول يوم في الجيم",
         brief: "نوصل للمبتدئين المترددين في حجز أول تمرين.",
-        approach:
-          "نختبر فيديو ترحيب من الكابتن قدام جولة في الأجهزة بنفس عرض التجربة والجمهور المحلي.",
+        approach: "نختبر فيديو ترحيب من الكابتن قدام جولة في الأجهزة بنفس عرض التجربة والجمهور المحلي.",
         measure: "نقارن تكلفة كل تجربة حضرها العميل فعلاً من سجل الحضور.",
       },
     },
@@ -72,8 +174,7 @@ const portfolio = {
       ar: {
         title: "غرفة في ضوء النهار",
         brief: "نبيّن إزاي الخامات بتكمل بعض في غرفة مفروشة.",
-        approach:
-          "نربط لقطة واسعة للغرفة بتفاصيل الخشب والقماش ونكتب كود كل خامة في الكتالوج.",
+        approach: "نربط لقطة واسعة للغرفة بتفاصيل الخشب والقماش ونكتب كود كل خامة في الكتالوج.",
         measure: "نتابع طلبات العينات لكل خامة.",
       },
     },
@@ -91,8 +192,7 @@ const portfolio = {
       ar: {
         title: "ترابيزة لاتنين",
         brief: "نحوّل جولة في المطعم لدعوة على العشا.",
-        approach:
-          "نتابع ضيف من الباب للترابيزة بلقطة رأسية واحدة. نختم بوصول الطبق ورابط الحجز.",
+        approach: "نتابع ضيف من الباب للترابيزة بلقطة رأسية واحدة. نختم بوصول الطبق ورابط الحجز.",
         measure: "نتابع الحجوزات المكتملة من رابط الريل.",
       },
     },
@@ -110,8 +210,7 @@ const portfolio = {
       ar: {
         title: "تفاصيل تستاهل نظرة أقرب",
         brief: "نساعد العميل يختار الساعة أونلاين.",
-        approach:
-          "نختبر صورة مقرّبة للمينا مقابل صورة على المعصم توضّح الحجم. الإعلانين لنفس صفحة المنتج.",
+        approach: "نختبر صورة مقرّبة للمينا مقابل صورة على المعصم توضّح الحجم. الإعلانين لنفس صفحة المنتج.",
         measure: "نقارن معدل الإضافة للسلة وتكلفة الشراء.",
       },
     },
