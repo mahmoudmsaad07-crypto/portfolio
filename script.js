@@ -1,700 +1,451 @@
-/**
- * MAHMOUD SAAD — PORTFOLIO JAVASCRIPT
- * Powers preloader, smooth scrolling, active nav indicator,
- * 3D draggable carousel, filters, custom cursor, accordion,
- * and bilingual language toggle (EN <-> AR).
- */
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  // =========================================================================
-  // 1. PRELOADER (FAST & RESPONSIVE)
-  // =========================================================================
-  function hidePreloader() {
-    document.body.classList.add('loaded');
-    const ld = document.getElementById('ld');
-    if (ld) {
-      setTimeout(() => {
-        ld.style.display = 'none';
-      }, 400);
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  const byId = (id) => document.getElementById(id);
+  const t = (en, ar) => (currentLang === "ar" ? ar : en);
+  const element = (tag, label) => {
+    const el = document.createElement(tag);
+    if (label) el.textContent = label;
+    return el;
+  };
+  const details = byId("details"),
+    service = byId("form-service");
+  let category = "all",
+    sector = "all",
+    expanded = false;
+  function track(event, item) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, item, language: currentLang });
   }
-
-  // Dismiss quickly on load or fallback after 600ms
-  window.addEventListener('load', hidePreloader);
-  setTimeout(hidePreloader, 700);
-
-
-  // =========================================================================
   // 2. STICKY NAV & ACTIVE SECTION INDICATOR
   // =========================================================================
-  const navIndicator = document.getElementById('nav-indicator');
-  const navItems = document.querySelectorAll('.nav-item');
-  const sections = document.querySelectorAll('section[id]');
+  const navIndicator = document.getElementById("nav-indicator");
+  const navItems = document.querySelectorAll(".nav-item");
+  const sections = document.querySelectorAll("section[id]");
 
   function updateNavIndicator() {
     if (!navIndicator) return;
-    const activeLink = document.querySelector('.nav-item.active');
+    const activeLink = document.querySelector(".nav-item.active");
     if (!activeLink) return;
 
-    const parentRect = activeLink.parentElement.parentElement.getBoundingClientRect();
+    const parentRect =
+      activeLink.parentElement.parentElement.getBoundingClientRect();
     const linkRect = activeLink.getBoundingClientRect();
 
     navIndicator.style.width = `${linkRect.width}px`;
     navIndicator.style.left = `${linkRect.left - parentRect.left}px`;
   }
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navItems.forEach(item => {
-          if (item.getAttribute('href') === `#${id}`) {
-            navItems.forEach(i => i.classList.remove('active'));
-            item.classList.add('active');
-            updateNavIndicator();
-          }
-        });
-      }
-    });
-  }, {
-    threshold: 0.35,
-    rootMargin: '-50px 0px -40% 0px'
-  });
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navItems.forEach((item) => {
+            if (item.getAttribute("href") === `#${id}`) {
+              navItems.forEach((i) => i.classList.remove("active"));
+              item.classList.add("active");
+              updateNavIndicator();
+            }
+          });
+        }
+      });
+    },
+    {
+      threshold: 0,
+      rootMargin: "-50px 0px -40% 0px",
+    },
+  );
 
-  sections.forEach(sec => sectionObserver.observe(sec));
-  window.addEventListener('resize', updateNavIndicator);
-
-
-  // =========================================================================
-  // 3. BILINGUAL SUPPORT (EN <-> AR)
-  // =========================================================================
-  const langToggleBtn = document.getElementById('lang-toggle');
-  const langLabel = langToggleBtn ? langToggleBtn.querySelector('.lang-label') : null;
-  const mqTrack = document.getElementById('mq-track');
-  let currentLang = localStorage.getItem('mahmoud_portfolio_lang') || 'en';
-
-  const arMarqueeContent = `
-    <span>استراتيجيات سوشيال ميديا ✦</span>
-    <span>إعلانات ممولة عالية التحويل ✦</span>
-    <span>إنتاج ريلز وفيديوهات قصيرة ✦</span>
-    <span>بناء الهوية البصرية وتصميم العبوات ✦</span>
-    <span>تصوير تجاري احترافي ✦</span>
-    <span>نمو ومبيعات سريعة ✦</span>
-    <span>إدارة حملات متكاملة ✦</span>
-    <span>استراتيجيات سوشيال ميديا ✦</span>
-    <span>إعلانات ممولة عالية التحويل ✦</span>
-    <span>إنتاج ريلز وفيديوهات قصيرة ✦</span>
-    <span>بناء الهوية البصرية وتصميم العبوات ✦</span>
-    <span>تصوير تجاري احترافي ✦</span>
-    <span>نمو ومبيعات سريعة ✦</span>
-    <span>إدارة حملات متكاملة ✦</span>
-  `;
-
-  const enMarqueeContent = `
-    <span>SOCIAL MEDIA STRATEGY ✦</span>
-    <span>HIGH-CONVERTING ADS ✦</span>
-    <span>REELS & SHORT-FORM VIDEO ✦</span>
-    <span>BRAND IDENTITY & PACKAGING ✦</span>
-    <span>COMMERCIAL PHOTOGRAPHY ✦</span>
-    <span>GROWTH HACKING ✦</span>
-    <span>CAMPAIGN MANAGEMENT ✦</span>
-    <span>SOCIAL MEDIA STRATEGY ✦</span>
-    <span>HIGH-CONVERTING ADS ✦</span>
-    <span>REELS & SHORT-FORM VIDEO ✦</span>
-    <span>BRAND IDENTITY & PACKAGING ✦</span>
-    <span>COMMERCIAL PHOTOGRAPHY ✦</span>
-    <span>GROWTH HACKING ✦</span>
-    <span>CAMPAIGN MANAGEMENT ✦</span>
-  `;
-
+  sections.forEach((sec) => sectionObserver.observe(sec));
+  window.addEventListener("resize", updateNavIndicator);
+  const langToggleBtn = document.getElementById("lang-toggle");
+  const langLabel = langToggleBtn
+    ? langToggleBtn.querySelector(".lang-label")
+    : null;
+  let currentLang = localStorage.getItem("mahmoud_portfolio_lang") || "en";
   function applyLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem('mahmoud_portfolio_lang', lang);
-    const isAr = lang === 'ar';
+    localStorage.setItem("mahmoud_portfolio_lang", lang);
+    const isAr = lang === "ar";
 
     document.documentElement.lang = lang;
-    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
 
     if (langLabel) {
-      langLabel.textContent = isAr ? 'English' : 'عربي';
+      langLabel.textContent = isAr ? "English" : "عربي";
     }
 
-    if (mqTrack) {
-      mqTrack.innerHTML = isAr ? arMarqueeContent : enMarqueeContent;
-    }
-
-    const translatableElements = document.querySelectorAll('[data-en][data-ar]');
-    translatableElements.forEach(el => {
-      const text = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    const translatableElements =
+      document.querySelectorAll("[data-en][data-ar]");
+    translatableElements.forEach((el) => {
+      const text = isAr
+        ? el.getAttribute("data-ar")
+        : el.getAttribute("data-en");
       if (text) {
         el.textContent = text;
       }
     });
 
-    if (window.portfolioCarousel) {
-      window.portfolioCarousel.updateTitleLanguage();
+    for (const [id, en, ar] of [
+      ["form-name", "Your name or brand", "اسمك أو اسم البراند"],
+      ["form-phone", "Phone (optional)", "رقم التواصل (اختياري)"],
+      ["form-notes", "Project goals or budget", "أهداف المشروع أو الميزانية"],
+      ["form-service", "Service", "الخدمة"],
+      ["dismiss", "Close", "إغلاق"],
+      ["menu-btn", "Menu", "القائمة"],
+      ["lang-toggle", "عربي", "English"],
+      ["theme-toggle", "Change theme", "تغيير المظهر"],
+      ["float-wa", "Chat on WhatsApp", "تواصل واتساب"],
+      ["back-to-top", "Back to top", "العودة للأعلى"],
+      ["btn-copy-phone", "Copy number", "نسخ الرقم"],
+    ]) {
+      const field = byId(id);
+      field.setAttribute("aria-label", t(en, ar));
+      if (field.title) field.title = t(en, ar);
+      if ("placeholder" in field) field.placeholder = t(en, ar);
     }
-
+    renderGallery();
+    renderClients();
     updateNavIndicator();
   }
 
   if (langToggleBtn) {
-    langToggleBtn.addEventListener('click', () => {
-      const nextLang = currentLang === 'en' ? 'ar' : 'en';
+    langToggleBtn.addEventListener("click", () => {
+      const nextLang = currentLang === "en" ? "ar" : "en";
       applyLanguage(nextLang);
     });
   }
 
-
   // =========================================================================
   // 4. MOBILE MENU OVERLAY
   // =========================================================================
-  const menuBtn = document.getElementById('menu-btn');
-  const mobNav = document.getElementById('mob-nav');
-  const mobLinks = document.querySelectorAll('.mob-item');
+  const menuBtn = document.getElementById("menu-btn");
+  const mobNav = document.getElementById("mob-nav");
+  const mobLinks = document.querySelectorAll(".mob-item");
   let isMenuOpen = false;
 
   function toggleMenu(forceClose = false) {
     isMenuOpen = forceClose ? false : !isMenuOpen;
     if (mobNav) {
-      mobNav.classList.toggle('open', isMenuOpen);
-      mobNav.setAttribute('aria-hidden', !isMenuOpen);
+      mobNav.classList.toggle("open", isMenuOpen);
+      mobNav.setAttribute("aria-hidden", !isMenuOpen);
     }
     if (menuBtn) {
-      menuBtn.setAttribute('aria-expanded', isMenuOpen);
-      const menuText = menuBtn.querySelector('.menu-text');
-      if (menuText) {
-        const isAr = currentLang === 'ar';
-        menuText.textContent = isMenuOpen 
-          ? (isAr ? 'إغلاق' : 'CLOSE') 
-          : (isAr ? 'القائمة' : 'MENU');
-      }
+      menuBtn.setAttribute("aria-expanded", isMenuOpen);
+
+      menuBtn.firstElementChild.textContent = isMenuOpen ? "×" : "☰";
+      mobNav.inert = !isMenuOpen;
+      document.querySelector("main").inert = isMenuOpen;
     }
-    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
   }
 
   if (menuBtn) {
-    menuBtn.addEventListener('click', () => toggleMenu());
+    menuBtn.addEventListener("click", () => toggleMenu());
   }
 
-  mobLinks.forEach(link => {
-    link.addEventListener('click', () => toggleMenu(true));
+  mobLinks.forEach((link) => {
+    link.addEventListener("click", () => toggleMenu(true));
   });
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isMenuOpen) toggleMenu(true);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isMenuOpen) toggleMenu(true);
   });
 
-
-  // =========================================================================
-  // 5. CUSTOM CURSOR
-  // =========================================================================
-  const cursor = document.getElementById('cursor');
-  if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    }, { passive: true });
-
-    function renderCursor() {
-      cursorX += (mouseX - cursorX) * 0.2;
-      cursorY += (mouseY - cursorY) * 0.2;
-      cursor.style.left = `${cursorX}px`;
-      cursor.style.top = `${cursorY}px`;
-      requestAnimationFrame(renderCursor);
+  window.addEventListener("resize", () => {
+    if (innerWidth > 860 && isMenuOpen) toggleMenu(true);
+  });
+  document.querySelector(".brand-logo").onclick = () => toggleMenu(true);
+  function video(src, poster) {
+    const v = element("video");
+    v.src = src;
+    v.poster = poster;
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = "none";
+    v.addEventListener("play", () => track("video_start", src), { once: true });
+    return v;
+  }
+  if (portfolio.showreel)
+    byId("showreel").append(
+      video(portfolio.showreel.src, portfolio.showreel.poster),
+    );
+  const groups = {
+    all: ["All", "الكل"],
+    video: ["Reels", "ريلز"],
+    brand: ["Art direction", "توجيه فني"],
+    ads: ["Paid ads", "إعلانات ممولة"],
+  };
+  function renderGallery() {
+    const filters = byId("filters"),
+      gallery = byId("gallery");
+    filters.replaceChildren();
+    gallery.replaceChildren();
+    for (const [key, labels] of Object.entries(groups)) {
+      const btn = element("button", t(...labels));
+      btn.className = "fil" + (category === key ? " active" : "");
+      btn.setAttribute("aria-pressed", category === key);
+      btn.dataset.group = key;
+      btn.onclick = () => {
+        category = key;
+        renderGallery();
+        filters
+          .querySelector("[aria-pressed=true]")
+          .focus({ preventScroll: true });
+      };
+      filters.append(btn);
     }
-    requestAnimationFrame(renderCursor);
-
-    const interactiveElements = document.querySelectorAll('.card, .btn-whatsapp, .tool-card');
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('show'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('show'));
+    for (const p of portfolio.projects.filter(
+      (p) => category === "all" || category === p.category,
+    )) {
+      const link = element("a"),
+        img = element("img");
+      link.href = "#project-" + p.id;
+      img.src = p.image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.width = 600;
+      img.height = 420;
+      link.append(
+        img,
+        element("small", t(...groups[p.category])),
+        element("strong", p[currentLang].title + " ↗"),
+      );
+      link.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.replaceState(null, "", link.hash);
+        openProject(p);
+      };
+      gallery.append(link);
+    }
+  }
+  function openProject(p) {
+    const copy = p[currentLang],
+      story = byId("story"),
+      title = element("h2", copy.title);
+    title.id = "caseTitle";
+    story.replaceChildren(title);
+    if (p.video) story.append(video(p.video, p.image));
+    else {
+      const img = element("img");
+      img.src = p.image;
+      img.alt = copy.title;
+      story.append(img);
+    }
+    for (const [key, en, ar] of [
+      ["brief", "Brief", "الهدف"],
+      ["approach", "Creative direction", "فكرة التنفيذ"],
+      ["measure", "What to measure", "هنقيس إيه؟"],
+      ["result", "Results", "النتائج"],
+    ]) {
+      if (copy[key])
+        story.append(element("h3", t(en, ar)), element("p", copy[key]));
+    }
+    const cta = element(
+      "a",
+      t("Discuss a similar project", "نتكلم عن مشروع مشابه"),
+    );
+    cta.href = "#inquiry";
+    cta.className = "btn btn-primary";
+    cta.onclick = () => {
+      details.close();
+      const notes = byId("form-notes");
+      if (!notes.value) notes.value = cta.textContent + " — " + copy.title;
+    };
+    story.append(cta);
+    details.showModal();
+    details.scrollTop = 0;
+    track("project_view", p.id);
+  }
+  details.onclose = () => {
+    byId("story").replaceChildren();
+    if (location.hash.startsWith("#project-"))
+      history.replaceState(null, "", "#work");
+  };
+  function syncProject() {
+    const p = portfolio.projects.find(
+      (p) => location.hash === "#project-" + p.id,
+    );
+    if (p && !details.open) {
+      byId("work").scrollIntoView({ behavior: "instant" });
+      openProject(p);
+    }
+    if (!p && details.open) details.close();
+  }
+  window.addEventListener("hashchange", syncProject);
+  const tabs = document.querySelectorAll(".client-tab[data-sector]");
+  function renderClients() {
+    for (const tab of tabs) {
+      const active = tab.dataset.sector === sector;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", active);
+    }
+    const partners = byId("partners"),
+      more = byId("expand");
+    const list = portfolio.clients.filter(
+      (c) => sector === "all" || sector === c.sector,
+    );
+    partners.replaceChildren();
+    for (const c of expanded ? list : list.slice(0, 6)) {
+      const pill = element("div"),
+        logo = element("img");
+      logo.src = c.image;
+      logo.alt = "";
+      logo.width = 40;
+      logo.height = 40;
+      logo.loading = "lazy";
+      pill.append(logo, element("span", c[currentLang]));
+      partners.append(pill);
+    }
+    more.hidden = list.length <= 6;
+    more.setAttribute("aria-expanded", expanded);
+    more.textContent = expanded
+      ? t("Show fewer", "عرض أقل")
+      : t("Show all clients", "كل العملاء") + " (" + list.length + ")";
+  }
+  tabs.forEach(
+    (tab) =>
+      (tab.onclick = () => {
+        sector = tab.dataset.sector;
+        expanded = false;
+        renderClients();
+      }),
+  );
+  byId("expand").onclick = () => {
+    expanded = !expanded;
+    renderClients();
+    if (!expanded) byId("clients").scrollIntoView();
+  };
+  for (const selector of [".svc-head", ".faq-question"]) {
+    const buttons = document.querySelectorAll(selector);
+    buttons.forEach((btn) => {
+      btn.nextElementSibling.inert = true;
+      btn.onclick = () => {
+        const open = btn.getAttribute("aria-expanded") === "false";
+        buttons.forEach((b) => {
+          const active = b === btn && open;
+          b.parentElement.classList.toggle("open", active);
+          b.setAttribute("aria-expanded", active);
+          b.nextElementSibling.inert = !active;
+        });
+      };
     });
   }
-
-
-  // =========================================================================
-  // 6. PORTFOLIO CAROUSEL (DRAGGABLE & CATEGORY FILTERING)
-  // =========================================================================
-  class PortfolioCarousel {
-    constructor() {
-      this.rail = document.getElementById('portfolio-rail');
-      this.track = document.getElementById('portfolio-track');
-      this.cards = Array.from(document.querySelectorAll('.card'));
-      this.prevBtn = document.getElementById('btn-prev');
-      this.nextBtn = document.getElementById('btn-next');
-      this.progressBar = document.querySelector('#carousel-progress-bar i');
-      this.counter = document.getElementById('carousel-counter');
-      this.activeTitle = document.getElementById('active-work-title');
-      
-      this.currentIndex = 0;
-      this.isDown = false;
-      this.startX = 0;
-      this.scrollLeft = 0;
-
-      if (this.rail && this.track) {
-        this.init();
-      }
-    }
-
-    init() {
-      this.rail.addEventListener('mousedown', (e) => this.handleDragStart(e));
-      window.addEventListener('mousemove', (e) => this.handleDragMove(e));
-      window.addEventListener('mouseup', () => this.handleDragEnd());
-
-      this.rail.addEventListener('touchstart', (e) => this.handleDragStart(e), { passive: true });
-      this.rail.addEventListener('touchmove', (e) => this.handleDragMove(e), { passive: true });
-      this.rail.addEventListener('touchend', () => this.handleDragEnd());
-
-      if (this.prevBtn) this.prevBtn.addEventListener('click', () => this.scrollByCards(-1));
-      if (this.nextBtn) this.nextBtn.addEventListener('click', () => this.scrollByCards(1));
-
-      this.rail.addEventListener('scroll', () => {
-        this.updateProgressAndCounter();
-      }, { passive: true });
-
-      this.updateProgressAndCounter();
-    }
-
-    getVisibleCards() {
-      return this.cards.filter(c => c.style.display !== 'none');
-    }
-
-    handleDragStart(e) {
-      this.isDown = true;
-      this.rail.classList.add('grabbing');
-      const pageX = e.touches ? e.touches[0].pageX : e.pageX;
-      this.startX = pageX - this.rail.offsetLeft;
-      this.scrollLeft = this.rail.scrollLeft;
-    }
-
-    handleDragMove(e) {
-      if (!this.isDown) return;
-      const pageX = e.touches ? e.touches[0].pageX : e.pageX;
-      const x = pageX - this.rail.offsetLeft;
-      const walk = (x - this.startX) * 1.5;
-      this.rail.scrollLeft = this.scrollLeft - walk;
-    }
-
-    handleDragEnd() {
-      if (!this.isDown) return;
-      this.isDown = false;
-      this.rail.classList.remove('grabbing');
-      this.snapToNearest();
-    }
-
-    snapToNearest() {
-      const visible = this.getVisibleCards();
-      if (!visible.length) return;
-      const cardWidth = visible[0].offsetWidth + 24;
-      const targetIndex = Math.round(this.rail.scrollLeft / cardWidth);
-      this.currentIndex = Math.max(0, Math.min(targetIndex, visible.length - 1));
-      this.rail.scrollTo({
-        left: this.currentIndex * cardWidth,
-        behavior: 'smooth'
-      });
-      this.updateProgressAndCounter();
-    }
-
-    scrollByCards(direction) {
-      const visible = this.getVisibleCards();
-      if (!visible.length) return;
-      const cardWidth = visible[0].offsetWidth + 24;
-
-      this.currentIndex = Math.max(0, Math.min(this.currentIndex + direction, visible.length - 1));
-      this.rail.scrollTo({
-        left: this.currentIndex * cardWidth,
-        behavior: 'smooth'
-      });
-      this.updateProgressAndCounter();
-    }
-
-    updateProgressAndCounter() {
-      const visible = this.getVisibleCards();
-      const total = visible.length;
-      if (!total) return;
-
-      const cardWidth = visible[0].offsetWidth + 24;
-      const activeIdx = Math.max(0, Math.min(Math.round(this.rail.scrollLeft / cardWidth), total - 1));
-      
-      if (this.counter) {
-        const curNum = String(activeIdx + 1).padStart(2, '0');
-        const totNum = String(total).padStart(2, '0');
-        this.counter.textContent = `${curNum} / ${totNum}`;
-      }
-
-      if (this.activeTitle && visible[activeIdx]) {
-        const card = visible[activeIdx];
-        const isAr = currentLang === 'ar';
-        const title = isAr ? card.getAttribute('data-title-ar') : card.getAttribute('data-title-en');
-        if (title) this.activeTitle.textContent = title;
-      }
-
-      if (this.progressBar) {
-        const maxScroll = this.rail.scrollWidth - this.rail.clientWidth;
-        const progressPct = maxScroll > 0 ? (this.rail.scrollLeft / maxScroll) * 100 : 0;
-        this.progressBar.style.width = `${Math.max(5, Math.min(100, progressPct))}%`;
-      }
-    }
-
-    updateTitleLanguage() {
-      const visible = this.getVisibleCards();
-      if (visible[this.currentIndex] && this.activeTitle) {
-        const card = visible[this.currentIndex];
-        const isAr = currentLang === 'ar';
-        const title = isAr ? card.getAttribute('data-title-ar') : card.getAttribute('data-title-en');
-        if (title) this.activeTitle.textContent = title;
-      }
-    }
-
-    filter(category) {
-      this.cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-cat') === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      this.currentIndex = 0;
-      this.rail.scrollLeft = 0;
-      this.updateProgressAndCounter();
-    }
-  }
-
-  const carousel = new PortfolioCarousel();
-  window.portfolioCarousel = carousel;
-
-  const filterBtns = document.querySelectorAll('.fil');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cat = btn.getAttribute('data-filter');
-      carousel.filter(cat);
-    });
-  });
-
-
-  // =========================================================================
-  // 7. SERVICES ACCORDION
-  // =========================================================================
-  const servicesSection = document.getElementById('services');
-  const serviceItems = document.querySelectorAll('.svc');
-
-  serviceItems.forEach(item => {
-    const head = item.querySelector('.svc-head');
-    head.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-
-      serviceItems.forEach(s => s.classList.remove('open'));
-
-      if (!isOpen) {
-        item.classList.add('open');
-        const color = item.getAttribute('data-color');
-        if (servicesSection && color) {
-          const isDark = document.body.classList.contains('dark-mode');
-          if (!isDark) {
-            servicesSection.style.backgroundColor = color;
-          } else {
-            servicesSection.style.backgroundColor = 'var(--navy-dark)';
-          }
-        }
-      } else {
-        if (servicesSection) {
-          const isDark = document.body.classList.contains('dark-mode');
-          servicesSection.style.backgroundColor = isDark ? 'var(--navy-dark)' : 'var(--cream)';
-        }
-      }
-    });
-  });
-
-
-  // =========================================================================
-  // 8. ANIMATED COUNTER ON SCROLL
-  // =========================================================================
-  const statNumbers = document.querySelectorAll('.stat-num[data-target]');
-  let counterStarted = false;
-
-  function animateCounters() {
-    if (counterStarted) return;
-    counterStarted = true;
-
-    statNumbers.forEach(stat => {
-      const target = +stat.getAttribute('data-target');
-      const suffix = stat.getAttribute('data-suffix') || '+';
-      let current = 0;
-      const increment = Math.ceil(target / 40);
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-          current = target;
-          clearInterval(timer);
-        }
-        stat.textContent = `${current}${suffix}`;
-      }, 35);
-    });
-  }
-
-  const statsSection = document.querySelector('.hero-stats');
-  if (statsSection) {
-    const statsObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounters();
-          statsObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    statsObserver.observe(statsSection);
-  }
-
-  // =========================================================================
-  // 9. CASE STUDY MODAL INTERACTION
-  // =========================================================================
-  const caseModal = document.getElementById('case-modal');
-  const modalClose = document.getElementById('modal-close');
-  const modalBackdrop = document.getElementById('modal-backdrop');
-  const modalCat = document.getElementById('modal-cat');
-  const modalTitle = document.getElementById('modal-title');
-  const modalResult = document.getElementById('modal-result');
-
-  function openCaseStudy(card) {
-    if (!caseModal) return;
-    const cat = card.querySelector('.card-cat')?.textContent || 'CAMPAIGN';
-    const isAr = currentLang === 'ar';
-    const title = (isAr ? card.getAttribute('data-title-ar') : card.getAttribute('data-title-en')) || card.querySelector('.card-title')?.textContent;
-    const result = card.querySelector('.card-result')?.textContent || 'High ROI';
-
-    if (modalCat) modalCat.textContent = cat;
-    if (modalTitle) modalTitle.textContent = title;
-    if (modalResult) modalResult.textContent = result;
-
-    caseModal.classList.add('open');
-    caseModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCaseStudy() {
-    if (!caseModal) return;
-    caseModal.classList.remove('open');
-    caseModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.card').forEach(card => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', () => openCaseStudy(card));
-  });
-
-  if (modalClose) modalClose.addEventListener('click', closeCaseStudy);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeCaseStudy);
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeCaseStudy();
-  });
-
-  // =========================================================================
-  // 10. FAQ ACCORDION INTERACTION
-  // =========================================================================
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
-    if (question) {
-      question.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-        faqItems.forEach(f => f.classList.remove('open'));
-        if (!isOpen) item.classList.add('open');
-      });
-    }
-  });
-
-  // =========================================================================
   // 11. THEME TOGGLE (DARK / LIGHT MODE)
   // =========================================================================
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector('.theme-icon') : null;
-  let savedTheme = localStorage.getItem('mahmoud_portfolio_theme') || 'light';
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeIcon = themeToggleBtn
+    ? themeToggleBtn.querySelector(".theme-icon")
+    : null;
+  let savedTheme = localStorage.getItem("mahmoud_portfolio_theme") || "light";
 
   function applyTheme(theme) {
     savedTheme = theme;
-    localStorage.setItem('mahmoud_portfolio_theme', theme);
-    const isDark = theme === 'dark';
-    document.body.classList.toggle('dark-mode', isDark);
+    localStorage.setItem("mahmoud_portfolio_theme", theme);
+    const isDark = theme === "dark";
+    document.body.classList.toggle("dark-mode", isDark);
     if (themeIcon) {
-      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
     }
   }
 
   if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const nextTheme = savedTheme === 'dark' ? 'light' : 'dark';
+    themeToggleBtn.addEventListener("click", () => {
+      const nextTheme = savedTheme === "dark" ? "light" : "dark";
       applyTheme(nextTheme);
     });
   }
   applyTheme(savedTheme);
 
-  // =========================================================================
-  // 12. PROJECT INQUIRY FORM (WHATSAPP AUTOMATION)
-  // =========================================================================
-  const inquiryForm = document.getElementById('inquiry-form');
-  if (inquiryForm) {
-    inquiryForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('form-name')?.value.trim();
-      const phone = document.getElementById('form-phone')?.value.trim();
-      const service = document.getElementById('form-service')?.value;
-      const notes = document.getElementById('form-notes')?.value.trim();
-
-      const message = `أهلاً يا محمود، أنا ${name}%0Aرقم التواصل: ${phone}%0Aمهتم بخدمة: ${service}%0Aتفاصيل المشروع: ${notes || 'مهتم بالحصول على عرض سعر وخطة عمل'}`;
-      window.open(`https://wa.me/201095437810?text=${message}`, '_blank');
-    });
-  }
-
-  // =========================================================================
-  // 13. MEDIA KIT DOWNLOAD / GENERATION
-  // =========================================================================
-  const mediaKitBtn = document.getElementById('btn-mediakit');
-  if (mediaKitBtn) {
-    mediaKitBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const inquirySection = document.getElementById('inquiry');
-      if (inquirySection) {
-        inquirySection.scrollIntoView({ behavior: 'smooth' });
-        const notes = document.getElementById('form-notes');
-        if (notes) {
-          notes.value = 'مهتم بتحميل الـ Media Kit وعرض باقات التسويق الشهرية المتاحة.';
-          notes.focus();
-        }
-      }
-    });
-  }
-
-  // =========================================================================
-  // 14. CLIENT SECTOR FILTERING INTERACTION
-  // =========================================================================
-  const clientTabs = document.querySelectorAll('.client-tab');
-  const brandPills = document.querySelectorAll('.brand-item[data-sector]');
-
-  clientTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      clientTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const selected = tab.getAttribute('data-sector');
-
-      brandPills.forEach(pill => {
-        const sector = pill.getAttribute('data-sector');
-        if (selected === 'all' || sector === selected) {
-          pill.classList.remove('dimmed');
-          if (selected !== 'all') pill.classList.add('highlighted');
-          else pill.classList.remove('highlighted');
-        } else {
-          pill.classList.add('dimmed');
-          pill.classList.remove('highlighted');
-        }
-      });
-    });
-  });
-
-  // =========================================================================
-  // 15. ENHANCE MODAL FOR REELS
-  // =========================================================================
-  const originalOpenCaseStudy = openCaseStudy;
-  openCaseStudy = function(card) {
-    originalOpenCaseStudy(card);
-    const videoWrap = document.getElementById('modal-video-wrap');
-    const proofWrap = document.getElementById('modal-proof-wrap');
-    const proofImg = document.getElementById('modal-proof-img');
-    const proofSrc = card.getAttribute('data-proof-img');
-    const reelTitle = card.getAttribute('data-reel-title');
-    const reelDesc = card.getAttribute('data-reel-desc');
-    const mockText = document.getElementById('mock-reel-text');
-
-    if (proofWrap && proofImg) {
-      if (proofSrc) {
-        proofImg.src = proofSrc;
-        proofWrap.style.display = 'block';
-      } else {
-        proofWrap.style.display = 'none';
-      }
-    }
-
-    if (videoWrap) {
-      if (reelTitle) {
-        videoWrap.style.display = 'flex';
-        if (mockText) mockText.textContent = `${reelTitle} — ${reelDesc || 'Vertical Format'}`;
-      } else {
-        videoWrap.style.display = 'none';
-      }
-    }
+  byId("btn-mediakit").onclick = (e) => {
+    e.preventDefault();
+    service.value = "kit";
+    byId("form-name").focus();
+    track("media_kit_request", "kit");
   };
-
-  // Re-bind click handlers with enhanced openCaseStudy
-  document.querySelectorAll('.card').forEach(card => {
-    card.onclick = () => openCaseStudy(card);
-  });
-
-  // =========================================================================
-  // 15. SMOOTH SCROLLING
-  // =========================================================================
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  // =========================================================================
+  byId("inquiry-form").onsubmit = (e) => {
+    e.preventDefault();
+    const name = byId("form-name").value.trim(),
+      phone = byId("form-phone").value.trim(),
+      notes = byId("form-notes").value.trim();
+    const message = [
+      t("Hi Mahmoud, I’m ", "أهلاً يا محمود، أنا ") + name,
+      phone && t("Phone: ", "رقم التواصل: ") + phone,
+      t("Interested in: ", "مهتم بخدمة: ") +
+        service.selectedOptions[0].textContent,
+      notes,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    track("whatsapp_intent", service.value);
+    window.open(
+      "https://wa.me/201095437810?text=" + encodeURIComponent(message),
+      "_blank",
+      "noopener",
+    );
+  };
+  document
+    .querySelectorAll('a[href^="https://wa.me"],a[href^="tel:"]')
+    .forEach((link) =>
+      link.addEventListener("click", () =>
+        track("contact_click", link.protocol === "tel:" ? "phone" : "whatsapp"),
+      ),
+    );
   // 16. TOP SCROLL PROGRESS & BACK TO TOP BUTTON
   // =========================================================================
-  const topScroll = document.getElementById('top-scroll-progress');
-  const backToTop = document.getElementById('back-to-top');
+  const topScroll = document.getElementById("top-scroll-progress");
+  const backToTop = document.getElementById("back-to-top");
 
-  window.addEventListener('scroll', () => {
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    if (docHeight > 0) {
-      const scrollPct = (window.scrollY / docHeight) * 100;
-      if (topScroll) topScroll.style.width = `${scrollPct}%`;
-    }
-
-    if (backToTop) {
-      if (window.scrollY > 450) {
-        backToTop.classList.add('show');
-      } else {
-        backToTop.classList.remove('show');
+  window.addEventListener(
+    "scroll",
+    () => {
+      const docHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      if (docHeight > 0) {
+        const scrollPct = (window.scrollY / docHeight) * 100;
+        if (topScroll) topScroll.style.width = `${scrollPct}%`;
       }
-    }
-  }, { passive: true });
+
+      if (backToTop) {
+        if (window.scrollY > 450) {
+          backToTop.classList.add("show");
+        } else {
+          backToTop.classList.remove("show");
+        }
+      }
+    },
+    { passive: true },
+  );
 
   if (backToTop) {
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "auto" });
     });
   }
 
   // =========================================================================
   // 17. COPY PHONE NUMBER WITH TOAST
   // =========================================================================
-  const copyBtn = document.getElementById('btn-copy-phone');
-  const copyToast = document.getElementById('copy-toast');
+  const copyBtn = document.getElementById("btn-copy-phone");
+  const copyToast = document.getElementById("copy-toast");
 
   if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const phone = '+201095437810';
+    copyBtn.addEventListener("click", () => {
+      const phone = "+201095437810";
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(phone).then(() => {
-          showToast(currentLang === 'ar' ? '✓ تم نسخ رقم الواتساب والهاتف!' : '✓ Phone number copied!');
-        });
+        navigator.clipboard
+          .writeText(phone)
+          .then(() => {
+            showToast(
+              currentLang === "ar"
+                ? "✓ تم نسخ رقم الواتساب والهاتف!"
+                : "✓ Phone number copied!",
+            );
+          })
+          .catch(() => showToast(phone));
       } else {
-        showToast(currentLang === 'ar' ? '✓ الرقم: +201095437810' : '✓ Copied: +201095437810');
+        showToast(phone);
       }
     });
   }
@@ -702,9 +453,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function showToast(msg) {
     if (!copyToast) return;
     copyToast.textContent = msg;
-    copyToast.classList.add('show');
+    copyToast.classList.add("show");
     setTimeout(() => {
-      copyToast.classList.remove('show');
+      copyToast.classList.remove("show");
     }, 2500);
   }
 
@@ -713,5 +464,5 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   applyLanguage(currentLang);
   setTimeout(updateNavIndicator, 200);
-
+  syncProject();
 });
