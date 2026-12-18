@@ -988,11 +988,6 @@ html[dir="rtl"] .svc-head:hover .svc-title {
 
 /* 11. Tools & Skills Section
    ========================================================================== */
-.tools-section {
-  background: var(--blue);
-  padding: clamp(60px, 9vw, 120px) 0;
-  position: relative;
-}
 
 /* 12. Contact Section
    ========================================================================== */
@@ -1871,12 +1866,87 @@ section,
   text-align: start;
   color: inherit;
 }
-.tools-section {
-  padding: 48px 0;
+#tools {
+  background: #dceaf2;
+  color: #18233f;
+  padding: clamp(38px, 5vw, 76px) 0;
 }
-.tools-section .sec-title,
-.tools-section .sec-desc {
-  color: var(--navy);
+#tools .sec-title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  color: inherit;
+  text-transform: none;
+  margin: 0 0 24px;
+}
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 64px);
+}
+.tool-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid #18233f33;
+}
+.app-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  font:
+    700 26px/1 Manrope,
+    sans-serif;
+  box-shadow: 0 2px 6px #18233f0d;
+}
+.tool-list bdi {
+  display: block;
+  font:
+    800 clamp(1.05rem, 1.35vw, 1.22rem)/1.4 Manrope,
+    sans-serif;
+}
+#tools .tool-list p {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-top: 3px;
+  color: #374963;
+}
+body.dark-mode #tools {
+  color: #f7f3e7;
+}
+body.dark-mode #tools .tool-list p {
+  color: #cbd5e1;
+}
+body.dark-mode .tool-list li {
+  border-color: #ffffff30;
+}
+@media (max-width: 980px) {
+  .tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 670px) {
+  .tool-list {
+    grid-template-columns: 1fr;
+  }
+  .tool-list li {
+    padding: 14px 0;
+    gap: 14px;
+  }
+  .app-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
+    border-radius: 12px;
+  }
+  #tools .sec-title {
+    margin-bottom: 14px;
+  }
+  #tools .tool-list p {
+    font-size: 0.96rem;
+  }
 }
 
 #filters {
