@@ -1,3 +1,30 @@
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/plex-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/plex-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/plex-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
 /* ==========================================================================
    MAHMOUD SAAD — PORTFOLIO STYLESHEET (NEO-BRUTALIST CREATIVE)
    ========================================================================== */
@@ -18,10 +45,9 @@
   --white: #ffffff;
 
   /* Typography */
-  --h: "Sora", system-ui, -apple-system, sans-serif;
-  --b: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --hand: "Caveat", cursive;
-  --ar: "Cairo", system-ui, -apple-system, sans-serif;
+  --b: "IBM Plex Sans Arabic", Manrope, system-ui, sans-serif;
+  --h: var(--b);
+  --hand: var(--b);
 
   /* Easing */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -31,22 +57,6 @@
   /* Layout */
   --nav-h: 68px;
   --max-w: 1440px;
-}
-
-/* RTL Adjustments */
-html[dir="rtl"] {
-  font-family: var(--ar);
-}
-
-html[dir="rtl"] h1,
-html[dir="rtl"] h2,
-html[dir="rtl"] h3,
-html[dir="rtl"] .sec-title,
-html[dir="rtl"] .hero-title,
-html[dir="rtl"] .brand-text {
-  font-family: var(--ar);
-  font-weight: 800;
-  letter-spacing: normal;
 }
 
 /* 2. Global Resets & Base
@@ -632,7 +642,7 @@ ul {
   font-family: var(--h);
   font-size: clamp(3rem, 7.5vw, 5.8rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1.04;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   color: var(--navy);
@@ -2166,5 +2176,67 @@ body.dark-mode .client-tab.active,
   }
   .svc-title {
     font-size: 1.15rem;
+  }
+}
+
+/* Type rhythm for both scripts */
+body {
+  font-synthesis: none;
+}
+.hero-subtitle-row {
+  margin-bottom: 14px;
+}
+.hero-sub {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  line-height: 1.45;
+}
+.hero-bio {
+  font-weight: 450;
+}
+.sec-title,
+.contact-title {
+  line-height: 1.13;
+  text-wrap: balance;
+}
+:lang(ar):is(h2, h3, p, button, a, span, small, strong, div, input, textarea, select) {
+  letter-spacing: normal;
+}
+html:lang(ar) :is(.sec-title, .contact-title, .svc-title, .step-title, .faq-q-text, .inquiry-title) {
+  line-height: 1.45;
+  font-weight: 700;
+}
+html:lang(ar) :is(p, .hero-bio, .svc-text, .sec-desc, #story p) {
+  line-height: 1.9;
+  font-weight: 400;
+}
+html:lang(ar) .hero-bio {
+  font-size: clamp(1.1rem, 1.5vw, 1.27rem);
+}
+html:lang(ar) :is(.nav-item, .btn, .client-tab, .fil, .avail-text, .sec-kicker) {
+  font-weight: 600;
+  font-size: 1rem;
+}
+html:lang(ar) .hero-title span,
+html:lang(ar) .brand-text {
+  letter-spacing: -0.04em;
+}
+html:lang(ar) .hero-title {
+  text-align: right;
+}
+@media (max-width: 991px) {
+  html:lang(ar) .hero-title {
+    text-align: center;
+  }
+  .hero-title {
+    font-size: clamp(1.8rem, 9.3vw, 4rem);
+  }
+  .hero-bio {
+    text-wrap: pretty;
+  }
+  .hero-ctas .btn {
+    font-size: 0.92rem;
+  }
+  html:lang(ar) :is(.btn, .client-tab, .fil, .avail-text) {
+    font-size: 0.94rem;
   }
 }

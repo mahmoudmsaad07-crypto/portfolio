@@ -1,6 +1,6 @@
 # Mahmoud Saad portfolio
 
-Static GitHub Pages site in English and Egyptian Arabic. Open index.html in a browser. No build step or runtime dependencies are required. The site uses Google Fonts with system fallbacks.
+Static GitHub Pages site in English and Egyptian Arabic. Open index.html in a browser. No build step or runtime dependencies are required. Manrope and IBM Plex Sans Arabic are served locally. Font licenses are included in fonts/.
 
 ## Editing the portfolio
 
